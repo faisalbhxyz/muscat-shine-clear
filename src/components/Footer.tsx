@@ -1,0 +1,88 @@
+"use client";
+
+import Link from "next/link";
+import { BrandLogo } from "@/components/BrandLogo";
+import { useLocaleContext } from "@/components/LocaleProvider";
+import { MapPinIcon } from "@/components/Icons";
+import { portfolio } from "@/lib/portfolio";
+import { siteConfig } from "@/lib/site";
+
+export function Footer() {
+  const { dict, path } = useLocaleContext();
+  const year = new Date().getFullYear();
+
+  const navLinks = [
+    { href: "/about", label: dict.nav.about },
+    { href: "/services", label: dict.nav.services },
+    { href: "/appointment", label: dict.nav.appointment },
+    { href: "/faqs", label: dict.nav.faqs },
+    { href: "/contact", label: dict.nav.contact },
+  ];
+
+  return (
+    <footer className="site-footer">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={portfolio.detailDoor}
+        alt=""
+        className="footer-bg"
+        aria-hidden
+      />
+      <div className="footer-overlay" aria-hidden />
+
+      <div className="container footer-inner">
+        <div className="footer-grid">
+          <div className="footer-brand">
+            <Link href={path("/")} className="footer-logo-card" aria-label={siteConfig.name}>
+              <BrandLogo className="brand-logo brand-logo-footer" />
+            </Link>
+            <p>
+              {dict.site.footerBlurb.replace(
+                "{year}",
+                String(siteConfig.foundedYear),
+              )}
+            </p>
+          </div>
+
+          <nav className="footer-nav" aria-label="Footer">
+            <ul>
+              {navLinks.map((link) => (
+                <li key={link.href}>
+                  <Link href={path(link.href)}>{link.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="footer-hours">
+            <h3>{dict.site.footerWorkingTime}</h3>
+            <p>{dict.site.hoursDays}</p>
+            <p>{dict.site.hoursTime}</p>
+            <p>{dict.site.hoursNote}</p>
+          </div>
+
+          <div className="footer-contact-block">
+            <a className="footer-phone" href={siteConfig.phoneHref}>
+              {siteConfig.phone}
+            </a>
+            <a className="footer-email" href={`mailto:${siteConfig.email}`}>
+              {siteConfig.email}
+            </a>
+            <p className="footer-address">
+              <MapPinIcon className="footer-pin" />
+              <span>{dict.site.address}</span>
+            </p>
+          </div>
+        </div>
+
+        <div className="footer-bottom">
+          <p>
+            {dict.site.footerCopyright
+              .replace("{year}", String(year))
+              .replace("{name}", siteConfig.name)}
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+}

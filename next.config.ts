@@ -1,7 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  images: {
+    // Local portfolio images in /public — no remote patterns required
+  },
 };
 
 export default nextConfig;

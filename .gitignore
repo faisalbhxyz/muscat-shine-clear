@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local source dumps / previews (served assets live in public/)
+/Portfolio Image/
+/Muscat Shine Clean.png
+/muscat favicon.png
+/.logo-preview.png
