@@ -34,11 +34,7 @@ export function AppointmentContent() {
             </article>
             <article>
               <strong>{p.workingHours}</strong>
-              <span>
-                {dict.site.hoursDays}
-                <br />
-                {dict.site.hoursTime}
-              </span>
+              <span>{dict.site.hoursNote}</span>
             </article>
             <article>
               <strong>{p.serviceArea}</strong>

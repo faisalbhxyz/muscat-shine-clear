@@ -49,7 +49,7 @@ export const services: Service[] = [
     benefits: [
       "Minimal disruption to operations",
       "Hospitality-grade hygiene standards",
-      "After-hours & weekend availability",
+      "24/7 & weekend availability",
       "Consistent commercial-quality results",
     ],
     includes: [

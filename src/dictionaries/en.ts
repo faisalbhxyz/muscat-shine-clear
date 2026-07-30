@@ -40,9 +40,7 @@ export const en: Dictionary = {
   },
   site: {
     tagline: "Professional Cleaning Services Across Muscat, Oman",
-    hoursDays: "Monday – Sunday",
-    hoursTime: "7:00 AM – 9:00 PM",
-    hoursNote: "Available 7 days a week",
+    hoursNote: "Available 24/7",
     address: "Muscat, Sultanate of Oman",
     footerBlurb:
       "At Muscat Shine Clear, we tackle every challenge with professional dedication — creating immaculate environments our clients across Muscat trust and value.",
@@ -87,8 +85,6 @@ export const en: Dictionary = {
     feature3Title: "Modern Steam Technology",
     feature3Text:
       "Advanced steam and machine cleaning lift deep dirt, allergens, and odors — delivering fresher homes and workplaces without harsh residue.",
-    imageAlt:
-      "Muscat Shine Clear team deep cleaning a kitchen with professional equipment",
   },
   featured: {
     eyebrow: "Featured service",
@@ -216,8 +212,8 @@ export const en: Dictionary = {
       text: "Advanced equipment for deep cleaning, fabric care, and floor polishing that lasts.",
     },
     {
-      title: "Available 7 days a week",
-      text: "Flexible appointments from 7:00 AM to 9:00 PM — including weekends across Muscat.",
+      title: "Available 24/7",
+      text: "Book any time — we operate 24 hours a day, 7 days a week across Muscat.",
     },
   ],
   faqsList: [
@@ -254,7 +250,7 @@ export const en: Dictionary = {
     {
       question: "What are your working hours?",
       answer:
-        "We are available Monday to Sunday, 7:00 AM to 9:00 PM. Weekend and after-hours bookings can be arranged for commercial clients when needed.",
+        "We are available 24 hours a day, Monday to Sunday. You can book our services any time — including nights, weekends, and holidays.",
     },
     {
       question: "How is pricing calculated?",
@@ -326,7 +322,7 @@ export const en: Dictionary = {
         "Contact Muscat Shine Clear for cleaning services in Muscat. Call or WhatsApp +968 9895 3174, or reach us on Facebook and Instagram.",
       eyebrow: "Contact",
       title: "Need help? We’re ready",
-      lead: "Reach Muscat Shine Clear by phone, WhatsApp, social media, or the booking form — available seven days a week.",
+      lead: "Reach Muscat Shine Clear by phone, WhatsApp, social media, or the booking form — available 24 hours a day.",
       call: "Call",
       whatsapp: "WhatsApp",
       location: "Location",

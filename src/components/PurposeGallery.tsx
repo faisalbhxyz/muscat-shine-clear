@@ -2,7 +2,6 @@
 
 import { SparkleIcon } from "@/components/Icons";
 import { useLocaleContext } from "@/components/LocaleProvider";
-import { portfolio } from "@/lib/portfolio";
 import { siteConfig } from "@/lib/site";
 
 const featureIcons = [
@@ -112,17 +111,6 @@ export function PurposeGallery() {
               </li>
             ))}
           </ul>
-
-          <div className="reliable-media">
-            <div className="reliable-media-frame">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={portfolio.kitchen}
-                alt={dict.purpose.imageAlt}
-                loading="lazy"
-              />
-            </div>
-          </div>
         </div>
       </div>
     </section>

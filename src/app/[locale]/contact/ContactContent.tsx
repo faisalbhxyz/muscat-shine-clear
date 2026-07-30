@@ -55,11 +55,7 @@ export function ContactContent() {
               <strong>
                 <ClockIcon /> {p.workingTime}
               </strong>
-              <span>
-                {dict.site.hoursDays} · {dict.site.hoursTime}
-                <br />
-                {dict.site.hoursNote}
-              </span>
+              <span>{dict.site.hoursNote}</span>
             </article>
             <article>
               <strong>{p.social}</strong>

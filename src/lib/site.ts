@@ -13,11 +13,6 @@ export const siteConfig = {
   address: "Muscat, Sultanate of Oman",
   rating: "4.9",
   reviewCount: "48",
-  hours: {
-    days: "Monday – Sunday",
-    time: "7:00 AM – 9:00 PM",
-    note: "Available 7 days a week",
-  },
   social: {
     facebook: "https://www.facebook.com/muscat.shine.clear/",
     instagram: "https://instagram.com/muscatshineclean/",

@@ -35,9 +35,9 @@ export const faqs = [
       "Yes, we serve all areas of Muscat, including Qurum, Al Khuwair, Azaiba, Al Ghubra, Seeb, Bausher, Al Khoud, Ruwi, The Wave, Al Mouj, and nearby locations. If you are unsure about your area, you can contact us anytime.",
   },
   {
-    question: "Are your cleaning services available 7 days a week in Muscat?",
+    question: "Are your cleaning services available 24/7 in Muscat?",
     answer:
-      "Yes, Muscat Shine Clear operates Monday to Sunday, 7:00 AM to 9:00 PM. You can book our services any day of the week, including weekends. After-hours bookings can be arranged for commercial clients when needed.",
+      "Yes, Muscat Shine Clear operates 24 hours a day, Monday to Sunday. You can book our services any day of the week, including nights, weekends, and holidays.",
   },
   {
     question: "Do I need to be home during the service?",
@@ -159,7 +159,7 @@ export const whyChoose = [
     text: "Advanced equipment for deep cleaning, fabric care, and floor polishing that lasts.",
   },
   {
-    title: "Available 7 days a week",
-    text: "Flexible appointments from 7:00 AM to 9:00 PM — including weekends across Muscat.",
+    title: "Available 24/7",
+    text: "Book any time — we operate 24 hours a day, 7 days a week across Muscat.",
   },
 ] as const;

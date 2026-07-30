@@ -42,8 +42,6 @@ export type Dictionary = {
   };
   site: {
     tagline: string;
-    hoursDays: string;
-    hoursTime: string;
     hoursNote: string;
     address: string;
     footerBlurb: string;
@@ -86,7 +84,6 @@ export type Dictionary = {
     feature2Text: string;
     feature3Title: string;
     feature3Text: string;
-    imageAlt: string;
   };
   featured: {
     eyebrow: string;

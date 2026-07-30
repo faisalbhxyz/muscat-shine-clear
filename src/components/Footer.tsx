@@ -3,7 +3,12 @@
 import Link from "next/link";
 import { BrandLogo } from "@/components/BrandLogo";
 import { useLocaleContext } from "@/components/LocaleProvider";
-import { MapPinIcon } from "@/components/Icons";
+import {
+  FacebookIcon,
+  InstagramIcon,
+  MapPinIcon,
+  WhatsAppIcon,
+} from "@/components/Icons";
 import { portfolio } from "@/lib/portfolio";
 import { siteConfig } from "@/lib/site";
 
@@ -17,6 +22,24 @@ export function Footer() {
     { href: "/appointment", label: dict.nav.appointment },
     { href: "/faqs", label: dict.nav.faqs },
     { href: "/contact", label: dict.nav.contact },
+  ];
+
+  const socialLinks = [
+    {
+      href: siteConfig.social.facebook,
+      label: "Facebook",
+      icon: <FacebookIcon />,
+    },
+    {
+      href: siteConfig.social.instagram,
+      label: "Instagram",
+      icon: <InstagramIcon />,
+    },
+    {
+      href: siteConfig.whatsappHref,
+      label: "WhatsApp",
+      icon: <WhatsAppIcon />,
+    },
   ];
 
   return (
@@ -56,8 +79,6 @@ export function Footer() {
 
           <div className="footer-hours">
             <h3>{dict.site.footerWorkingTime}</h3>
-            <p>{dict.site.hoursDays}</p>
-            <p>{dict.site.hoursTime}</p>
             <p>{dict.site.hoursNote}</p>
           </div>
 
@@ -72,6 +93,19 @@ export function Footer() {
               <MapPinIcon className="footer-pin" />
               <span>{dict.site.address}</span>
             </p>
+            <div className="footer-social" aria-label="Social media">
+              {socialLinks.map((item) => (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={item.label}
+                >
+                  {item.icon}
+                </a>
+              ))}
+            </div>
           </div>
         </div>
 
