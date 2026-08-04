@@ -3,7 +3,7 @@ export const siteConfig = {
   shortName: "Muscat Shine",
   tagline: "Professional Cleaning Services Across Muscat, Oman",
   foundedYear: 2016,
-  url: "https://muscatshineclear.com",
+  url: "https://muscatshineclean.com",
   phone: "+968 9895 3174",
   phoneHref: "tel:+96898953174",
   whatsapp: "96898953174",
