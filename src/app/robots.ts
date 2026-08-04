@@ -36,6 +36,7 @@ export default function robots(): MetadataRoute.Robots {
       })),
     ],
     sitemap: `${siteConfig.url}/sitemap.xml`,
-    host: siteConfig.url,
+    // Host must be hostname only (no protocol) for crawler compatibility.
+    host: "muscatshineclean.com",
   };
 }
