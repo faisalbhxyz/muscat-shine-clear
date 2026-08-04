@@ -39,7 +39,17 @@ export function middleware(request: NextRequest) {
     (locale) => pathname.startsWith(`/${locale}/`) || pathname === `/${locale}`,
   );
 
-  if (pathnameHasLocale) return;
+  if (pathnameHasLocale) {
+    if (pathname === "/en" || pathname === "/ar") {
+      const res = NextResponse.next();
+      res.headers.set(
+        "Link",
+        "</portfolio/team-entrance-hero-lcp.webp>; rel=preload; as=image; fetchpriority=high",
+      );
+      return res;
+    }
+    return;
+  }
 
   const locale = getPreferredLocale(request);
   const url = request.nextUrl.clone();
@@ -48,7 +58,12 @@ export function middleware(request: NextRequest) {
   // Homepage: rewrite (no redirect) so Lighthouse/PSI avoid redirect latency.
   // Other bare paths still redirect into the locale URL.
   if (pathname === "/") {
-    return NextResponse.rewrite(url);
+    const res = NextResponse.rewrite(url);
+    res.headers.set(
+      "Link",
+      "</portfolio/team-entrance-hero-lcp.webp>; rel=preload; as=image; fetchpriority=high",
+    );
+    return res;
   }
 
   return NextResponse.redirect(url);

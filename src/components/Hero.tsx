@@ -12,16 +12,23 @@ export function Hero({ dict, locale }: { dict: Dictionary; locale: Locale }) {
   return (
     <section className="hero hero-cinematic">
       <div className="hero-media">
-        {/* Static WebP avoids /_next/image hop on the LCP path; already optimized (~30KB). */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={portfolio.hero}
-          alt={dict.hero.imageAlt}
-          width={640}
-          height={1138}
-          fetchPriority="high"
-          decoding="sync"
-        />
+        {/* Mobile LCP: tiny WebP. Desktop: sharper full hero. */}
+        <picture>
+          <source
+            media="(min-width: 900px)"
+            srcSet={portfolio.hero}
+            type="image/webp"
+          />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={portfolio.heroLcp}
+            alt={dict.hero.imageAlt}
+            width={412}
+            height={733}
+            fetchPriority="high"
+            decoding="async"
+          />
+        </picture>
         <div className="hero-media-wash" />
       </div>
 
