@@ -28,7 +28,13 @@ export function ServiceDetailContent({ service }: { service: Service }) {
         <div className="container">
           <div className="service-detail-hero">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={service.image} alt={service.imageAlt} />
+            <img
+              src={service.image}
+              alt={service.imageAlt}
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
+            />
             <div className="prose-block">
               <h2>{p.covers}</h2>
               <p>{service.longDescription}</p>

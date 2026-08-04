@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowIcon, WhatsAppIcon } from "@/components/Icons";
 import { useLocaleContext } from "@/components/LocaleProvider";
@@ -12,8 +13,15 @@ export function Hero() {
   return (
     <section className="hero hero-cinematic">
       <div className="hero-media">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={portfolio.hero} alt={dict.hero.imageAlt} />
+        <Image
+          src={portfolio.hero}
+          alt={dict.hero.imageAlt}
+          fill
+          priority
+          fetchPriority="high"
+          sizes="100vw"
+          quality={72}
+        />
         <div className="hero-media-wash" />
       </div>
 

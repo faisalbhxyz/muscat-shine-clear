@@ -14,8 +14,11 @@ export function BrandLogo({
       src={logo}
       alt={siteConfig.name}
       className={className}
-      sizes="(max-width: 640px) 158px, 220px"
-      preload={priority}
+      width={220}
+      height={45}
+      sizes="220px"
+      quality={85}
+      priority={priority}
     />
   );
 }

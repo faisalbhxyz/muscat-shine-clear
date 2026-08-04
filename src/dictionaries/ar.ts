@@ -5,6 +5,7 @@ export const ar: Dictionary = {
     home: "الرئيسية",
     about: "من نحن",
     services: "الخدمات",
+    blog: "المدونة",
     appointment: "حجز موعد",
     faqs: "الأسئلة الشائعة",
     contact: "تواصل معنا",
@@ -35,7 +36,7 @@ export const ar: Dictionary = {
     whatsappUs: "راسلنا واتساب",
     messageWhatsapp: "راسلنا على واتساب",
     ownersReply: "رد المالك...",
-    readMoreReviews: "اقرأ المزيد",
+    readMoreReviews: "اقرأ مراجعة {name} على Google",
     breadcrumb: "مسار التنقل",
   },
   site: {
@@ -68,7 +69,7 @@ export const ar: Dictionary = {
     residential: "تنظيف سكني",
     commercial: "تنظيف تجاري",
     yearsLabel: "سنوات من الخبرة",
-    cta: "اقرأ المزيد",
+    cta: "عن Muscat Shine Clear",
   },
   purpose: {
     eyebrow: "عن {name}",
@@ -337,6 +338,20 @@ export const ar: Dictionary = {
       eyebrow: "الأسئلة الشائعة",
       title: "إجابات قبل الحجز",
       lead: "إجابات سريعة عن التغطية والسلامة والحجز والخدمات في مسقط.",
+    },
+    blog: {
+      metaTitle: "نصائح وأدلة تنظيف لمنازل مسقط",
+      metaDesc:
+        "أدلة تنظيف عملية من Muscat Shine Clear — تنظيف الفلل والكنب وقوائم المغادرة والأرضيات والمكاتب والستائر منذ ٢٠١٦.",
+      eyebrow: "المدونة",
+      title: "ملاحظات ميدانية من تنظيف منازل مسقط",
+      lead: "أدلة صادقة مبنية على الخبرة من أعمال حقيقية في القرم والخوير والسيب والويف وغيرها.",
+      readArticle: "اقرأ المقال",
+      minRead: "دقيقة قراءة",
+      publishedOn: "نُشر في",
+      relatedService: "خدمة ذات صلة",
+      bookCta: "احجز هذه الخدمة",
+      moreArticles: "المزيد من المقالات",
     },
     serviceDetail: {
       eyebrow: "الخدمة",

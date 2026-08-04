@@ -1,34 +1,43 @@
 /** Real Muscat Shine Clear job portfolio photos */
 export const portfolio = {
-  hero: "/portfolio/team-entrance.jpeg",
-  villaFloor: "/portfolio/villa-floor-team.jpeg",
-  kitchen: "/portfolio/kitchen-deep-clean.jpeg",
-  office: "/portfolio/office-ceiling.jpeg",
-  floorPolish: "/portfolio/floor-polish.jpeg",
-  floorVacuum: "/portfolio/floor-vacuum.jpeg",
-  curtains: "/portfolio/curtains-clean.jpeg",
-  teamEntrance: "/portfolio/team-entrance.jpeg",
-  teamEquipment: "/portfolio/team-equipment.jpeg",
-  equipmentKit: "/portfolio/equipment-kit.jpeg",
-  detailDoor: "/portfolio/detail-door.jpeg",
-  deepCleanDoor: "/portfolio/deep-clean-door.jpeg",
-  outdoor: "/portfolio/outdoor-01.jpeg",
-  work01: "/portfolio/work-01.jpeg",
-  work02: "/portfolio/work-02.jpeg",
-  work03: "/portfolio/work-03.jpeg",
-  work04: "/portfolio/work-04.jpeg",
-  work05: "/portfolio/work-05.jpeg",
-  work06: "/portfolio/work-06.jpeg",
-  work07: "/portfolio/work-07.jpeg",
-  work08: "/portfolio/work-08.jpeg",
-  work09: "/portfolio/work-09.jpeg",
-  work10: "/portfolio/work-10.jpeg",
-  work11: "/portfolio/work-11.jpeg",
-  work12: "/portfolio/work-12.jpeg",
-  work13: "/portfolio/work-13.jpeg",
-  work14: "/portfolio/work-14.jpeg",
-  work15: "/portfolio/work-15.jpeg",
+  hero: "/portfolio/team-entrance-hero.webp",
+  villaFloor: "/portfolio/villa-floor-team.webp",
+  kitchen: "/portfolio/kitchen-deep-clean.webp",
+  office: "/portfolio/office-ceiling.webp",
+  floorPolish: "/portfolio/floor-polish.webp",
+  floorVacuum: "/portfolio/floor-vacuum.webp",
+  curtains: "/portfolio/curtains-clean.webp",
+  teamEntrance: "/portfolio/team-entrance.webp",
+  teamEquipment: "/portfolio/team-equipment.webp",
+  equipmentKit: "/portfolio/equipment-kit.webp",
+  detailDoor: "/portfolio/detail-door.webp",
+  deepCleanDoor: "/portfolio/deep-clean-door.webp",
+  outdoor: "/portfolio/outdoor-01.webp",
+  work01: "/portfolio/work-01.webp",
+  work02: "/portfolio/work-02.webp",
+  work03: "/portfolio/work-03.webp",
+  work04: "/portfolio/work-04.webp",
+  work05: "/portfolio/work-05.webp",
+  work06: "/portfolio/work-06.webp",
+  work07: "/portfolio/work-07.webp",
+  work08: "/portfolio/work-08.webp",
+  work09: "/portfolio/work-09.webp",
+  work10: "/portfolio/work-10.webp",
+  work11: "/portfolio/work-11.webp",
+  work12: "/portfolio/work-12.webp",
+  work13: "/portfolio/work-13.webp",
+  work14: "/portfolio/work-14.webp",
+  work15: "/portfolio/work-15.webp",
 } as const;
+
+/** Compact WebP for cards, reels, and collage tiles (design-identical, smaller bytes). */
+export function portfolioThumb(src: string) {
+  if (src.includes("-hero.webp")) {
+    return src.replace("-hero.webp", "-sm.webp");
+  }
+  if (src.endsWith("-sm.webp")) return src;
+  return src.replace(/\.webp$/, "-sm.webp");
+}
 
 export const galleryShots = [
   {

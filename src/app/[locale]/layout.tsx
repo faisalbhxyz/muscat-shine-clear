@@ -14,6 +14,7 @@ import {
   type Locale,
 } from "@/lib/i18n/config";
 import { buildOrganizationJsonLd } from "@/lib/seo";
+import { siteConfig } from "@/lib/site";
 import "../globals.css";
 import "../premium.css";
 
@@ -21,6 +22,8 @@ const outfit = Outfit({
   variable: "--font-body",
   subsets: ["latin"],
   display: "swap",
+  preload: true,
+  adjustFontFallback: true,
 });
 
 const bricolage = Bricolage_Grotesque({
@@ -37,6 +40,8 @@ const manrope = Manrope({
   subsets: ["latin"],
   display: "swap",
   weight: "400",
+  preload: false,
+  adjustFontFallback: true,
 });
 
 const notoArabic = Noto_Sans_Arabic({
@@ -44,6 +49,8 @@ const notoArabic = Noto_Sans_Arabic({
   subsets: ["arabic"],
   display: "swap",
   weight: ["400", "500", "600", "700"],
+  preload: false,
+  adjustFontFallback: true,
 });
 
 export const viewport: Viewport = {
@@ -66,6 +73,7 @@ export async function generateMetadata({
   const dict = getDictionary(locale);
 
   return {
+    metadataBase: new URL(siteConfig.url),
     title: {
       default:
         locale === "ar"
@@ -79,9 +87,9 @@ export async function generateMetadata({
         : dict.pages.services.metaDesc,
     alternates: {
       languages: {
-        en: "/en",
-        ar: "/ar",
-        "x-default": "/en",
+        en: `${siteConfig.url}/en`,
+        ar: `${siteConfig.url}/ar`,
+        "x-default": `${siteConfig.url}/en`,
       },
     },
     openGraph: {
@@ -104,12 +112,18 @@ export default async function LocaleLayout({
   const dir = getDirection(locale);
   const jsonLd = buildOrganizationJsonLd();
 
+  const fontClasses = [
+    outfit.variable,
+    bricolage.variable,
+    manrope.variable,
+    locale === "ar" ? notoArabic.variable : "",
+    "h-full",
+  ]
+    .filter(Boolean)
+    .join(" ");
+
   return (
-    <html
-      lang={localeHtmlLang[locale]}
-      dir={dir}
-      className={`${outfit.variable} ${bricolage.variable} ${manrope.variable} ${notoArabic.variable} h-full`}
-    >
+    <html lang={localeHtmlLang[locale]} dir={dir} className={fontClasses}>
       <body className={`min-h-full antialiased${locale === "ar" ? " is-rtl" : ""}`}>
         <script
           type="application/ld+json"

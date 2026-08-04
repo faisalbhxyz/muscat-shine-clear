@@ -4,6 +4,7 @@ import { useState } from "react";
 import { SparkleIcon } from "@/components/Icons";
 import { useLocaleContext } from "@/components/LocaleProvider";
 import { getLocalizedServices } from "@/lib/i18n/services";
+import { portfolioThumb } from "@/lib/portfolio";
 
 export function FeaturedServices() {
   const { locale, dict } = useLocaleContext();
@@ -26,19 +27,15 @@ export function FeaturedServices() {
         </div>
 
         <div className="featured-services-grid">
-          <ul
-            className="featured-services-list"
-            role="listbox"
-            aria-label={dict.featured.servicesLabel}
-          >
+          <ul className="featured-services-list" aria-label={dict.featured.servicesLabel}>
             {services.map((service) => {
               const isActive = service.slug === active.slug;
               return (
-                <li key={service.slug} role="option" aria-selected={isActive}>
+                <li key={service.slug}>
                   <button
                     type="button"
                     className={`featured-service-item${isActive ? " is-active" : ""}`}
-                    aria-expanded={isActive}
+                    aria-pressed={isActive}
                     onClick={() => setActiveSlug(service.slug)}
                   >
                     <span className="featured-service-name">{service.title}</span>
@@ -59,7 +56,14 @@ export function FeaturedServices() {
                     <div className="featured-services-inline-media">
                       <div className="featured-services-frame" key={service.slug}>
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={service.image} alt={service.imageAlt} />
+                        <img
+                          src={portfolioThumb(service.image)}
+                          alt={service.imageAlt}
+                          loading="lazy"
+                          decoding="async"
+                          width={800}
+                          height={600}
+                        />
                       </div>
                     </div>
                   ) : null}
@@ -71,7 +75,14 @@ export function FeaturedServices() {
           <div className="featured-services-media">
             <div className="featured-services-frame" key={active.slug}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={active.image} alt={active.imageAlt} />
+              <img
+                src={portfolioThumb(active.image)}
+                alt={active.imageAlt}
+                loading="lazy"
+                decoding="async"
+                width={800}
+                height={600}
+              />
             </div>
           </div>
         </div>

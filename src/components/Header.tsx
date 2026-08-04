@@ -19,6 +19,7 @@ export function Header() {
     { href: "/", label: dict.nav.home },
     { href: "/about", label: dict.nav.about },
     { href: "/services", label: dict.nav.services },
+    { href: "/blog", label: dict.nav.blog },
     { href: "/appointment", label: dict.nav.appointment },
     { href: "/faqs", label: dict.nav.faqs },
     { href: "/contact", label: dict.nav.contact },

@@ -2,7 +2,7 @@
 
 import { CheckIcon, PhoneIcon } from "@/components/Icons";
 import { useLocaleContext } from "@/components/LocaleProvider";
-import { portfolio } from "@/lib/portfolio";
+import { portfolio, portfolioThumb } from "@/lib/portfolio";
 import { siteConfig } from "@/lib/site";
 
 const stepIcons = [
@@ -99,10 +99,12 @@ export function ExcellenceProcess() {
           <aside className="excellence-banner" aria-labelledby="excellence-heading">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={portfolio.teamEquipment}
+              src={portfolioThumb(portfolio.teamEquipment)}
               alt=""
               className="excellence-banner-bg"
               aria-hidden
+              loading="lazy"
+              decoding="async"
             />
             <div className="excellence-banner-overlay" aria-hidden />
 

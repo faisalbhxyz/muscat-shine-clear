@@ -7,6 +7,7 @@ export type Dictionary = {
     home: string;
     about: string;
     services: string;
+    blog: string;
     appointment: string;
     faqs: string;
     contact: string;
@@ -221,6 +222,19 @@ export type Dictionary = {
       eyebrow: string;
       title: string;
       lead: string;
+    };
+    blog: {
+      metaTitle: string;
+      metaDesc: string;
+      eyebrow: string;
+      title: string;
+      lead: string;
+      readArticle: string;
+      minRead: string;
+      publishedOn: string;
+      relatedService: string;
+      bookCta: string;
+      moreArticles: string;
     };
     serviceDetail: {
       eyebrow: string;

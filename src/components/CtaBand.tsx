@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { PhoneIcon } from "@/components/Icons";
 import { useLocaleContext } from "@/components/LocaleProvider";
-import { portfolio } from "@/lib/portfolio";
+import { portfolio, portfolioThumb } from "@/lib/portfolio";
 import { siteConfig } from "@/lib/site";
 
 export function CtaBand() {
@@ -14,7 +14,14 @@ export function CtaBand() {
       <div className="container">
         <div className="cta-promo-shell">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={portfolio.office} alt="" className="cta-promo-bg" aria-hidden />
+          <img
+            src={portfolioThumb(portfolio.office)}
+            alt=""
+            className="cta-promo-bg"
+            aria-hidden
+            loading="lazy"
+            decoding="async"
+          />
           <div className="cta-promo-overlay" aria-hidden />
 
           <div className="cta-promo-content">

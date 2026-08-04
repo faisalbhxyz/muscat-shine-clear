@@ -207,6 +207,46 @@ export function buildServiceJsonLd(slug: string) {
   };
 }
 
+export function buildBlogPostJsonLd(
+  post: {
+    slug: string;
+    title: string;
+    description: string;
+    publishedAt: string;
+    image: string;
+  },
+  locale: string,
+) {
+  const path = `/${locale}/blog/${post.slug}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.description,
+    image: [`${siteConfig.url}${post.image}`],
+    datePublished: post.publishedAt,
+    dateModified: post.publishedAt,
+    author: {
+      "@type": "Organization",
+      name: siteConfig.name,
+      url: siteConfig.url,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: siteConfig.name,
+      logo: {
+        "@type": "ImageObject",
+        url: `${siteConfig.url}/logo.png`,
+      },
+    },
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": `${siteConfig.url}${path}`,
+    },
+    inLanguage: locale === "ar" ? "ar-OM" : "en-OM",
+  };
+}
+
 export function pageMetadata({
   title,
   description,

@@ -42,13 +42,25 @@ function GoogleGIcon({ className = "google-g" }: { className?: string }) {
 
 function GoogleWordmark() {
   return (
-    <span className="google-wordmark" aria-label="Google">
-      <span style={{ color: "#4285F4" }}>G</span>
-      <span style={{ color: "#EA4335" }}>o</span>
-      <span style={{ color: "#FBBC05" }}>o</span>
-      <span style={{ color: "#4285F4" }}>g</span>
-      <span style={{ color: "#34A853" }}>l</span>
-      <span style={{ color: "#EA4335" }}>e</span>
+    <span className="google-wordmark" role="img" aria-label="Google">
+      <span style={{ color: "#4285F4" }} aria-hidden>
+        G
+      </span>
+      <span style={{ color: "#EA4335" }} aria-hidden>
+        o
+      </span>
+      <span style={{ color: "#FBBC05" }} aria-hidden>
+        o
+      </span>
+      <span style={{ color: "#4285F4" }} aria-hidden>
+        g
+      </span>
+      <span style={{ color: "#34A853" }} aria-hidden>
+        l
+      </span>
+      <span style={{ color: "#EA4335" }} aria-hidden>
+        e
+      </span>
     </span>
   );
 }
@@ -67,7 +79,7 @@ function VerifiedIcon() {
 
 function Stars({ count = 5 }: { count?: number }) {
   return (
-    <span className="google-stars" aria-label={`${count} out of 5 stars`}>
+    <span className="google-stars" role="img" aria-label={`${count} out of 5 stars`}>
       {Array.from({ length: 5 }, (_, i) => (
         <StarIcon key={i} filled={i < count} />
       ))}
@@ -144,7 +156,7 @@ export function Testimonials() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Read more
+                  {dict.common.readMoreReviews.replace("{name}", review.name)}
                 </a>
               </article>
             ))}

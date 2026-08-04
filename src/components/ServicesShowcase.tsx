@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowIcon, SparkleIcon } from "@/components/Icons";
 import { useLocaleContext } from "@/components/LocaleProvider";
 import { getLocalizedServices } from "@/lib/i18n/services";
+import { portfolioThumb } from "@/lib/portfolio";
 
 export function ServicesShowcase() {
   const { locale, dict, path } = useLocaleContext();
@@ -41,7 +42,14 @@ export function ServicesShowcase() {
             <article key={service.slug} className="svc-tile">
               <div className="svc-tile-media">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={service.image} alt={service.imageAlt} loading="lazy" />
+                <img
+                  src={portfolioThumb(service.image)}
+                  alt={service.imageAlt}
+                  loading="lazy"
+                  decoding="async"
+                  width={640}
+                  height={480}
+                />
                 <span className="svc-tile-media-wash" aria-hidden />
                 <span className="svc-tile-index" aria-hidden>
                   {String(index + 1).padStart(2, "0")}

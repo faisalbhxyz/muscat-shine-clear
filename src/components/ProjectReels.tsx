@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { SparkleIcon } from "@/components/Icons";
 import { useLocaleContext } from "@/components/LocaleProvider";
-import { projectReels } from "@/lib/portfolio";
+import { portfolioThumb, projectReels } from "@/lib/portfolio";
 import { siteConfig } from "@/lib/site";
 
 type Reel = (typeof projectReels)[number];
@@ -84,7 +84,15 @@ export function ProjectReels() {
                 aria-label={`${dict.reels.play}: ${reel.title} ${reel.highlight}`}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={reel.poster} alt="" className="reel-card-bg" loading="lazy" />
+                <img
+                  src={portfolioThumb(reel.poster)}
+                  alt=""
+                  className="reel-card-bg"
+                  loading="lazy"
+                  decoding="async"
+                  width={360}
+                  height={640}
+                />
                 <span className="reel-card-shade" aria-hidden />
                 <span className="reel-card-play" aria-hidden>
                   <PlayIcon />

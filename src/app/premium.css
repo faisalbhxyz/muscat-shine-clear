@@ -258,7 +258,7 @@ body.is-rtl .hero-media img {
 .svc-tiles-sparkle {
   width: 1.05rem;
   height: 1.05rem;
-  color: var(--accent);
+  color: var(--accent-deep);
 }
 
 .svc-tiles-intro-row {
@@ -1000,8 +1000,8 @@ body.is-rtl .about-experience {
 }
 
 .process-band {
-  --process-teal: #3d9a7f;
-  --process-label: var(--accent);
+  --process-teal: #1f6b56;
+  --process-label: var(--accent-bright);
   --process-ink: #fff;
   padding: 5rem 0 5.5rem;
   background: var(--process-teal);
@@ -1260,7 +1260,7 @@ body.is-rtl .about-experience {
 .google-reviews-sparkle {
   width: 1.05rem;
   height: 1.05rem;
-  color: var(--accent);
+  color: var(--accent-deep);
 }
 
 .google-reviews-head h2 {
@@ -1275,7 +1275,7 @@ body.is-rtl .about-experience {
 }
 
 .google-reviews-head h2 span {
-  color: var(--accent);
+  color: var(--accent-deep);
 }
 
 .google-reviews-layout {
@@ -1396,7 +1396,7 @@ body.is-rtl .about-experience {
 .google-review-meta p {
   margin: 0.15rem 0 0;
   font-size: 0.78rem;
-  color: #80868b;
+  color: #5f6368;
 }
 
 .google-g {
@@ -1435,18 +1435,18 @@ body.is-rtl .about-experience {
 .google-review-reply {
   margin: 0;
   font-size: 0.82rem;
-  color: #80868b;
+  color: #5f6368;
 }
 
 .google-review-more {
   margin-top: auto;
   font-size: 0.82rem;
-  color: #9aa0a6;
+  color: #5f6368;
   font-weight: 500;
 }
 
 .google-review-more:hover {
-  color: #5f6368;
+  color: #202124;
 }
 
 @media (min-width: 720px) {
@@ -1501,7 +1501,7 @@ body.is-rtl .about-experience {
 .featured-services-sparkle {
   width: 1.05rem;
   height: 1.05rem;
-  color: var(--accent);
+  color: var(--accent-deep);
 }
 
 .featured-services-head h2 {
@@ -1516,7 +1516,7 @@ body.is-rtl .about-experience {
 }
 
 .featured-services-head h2 span {
-  color: var(--accent);
+  color: var(--accent-deep);
 }
 
 .featured-services-head h2 span strong {
@@ -1563,7 +1563,7 @@ body.is-rtl .about-experience {
 }
 
 .featured-service-item.is-active {
-  color: var(--accent);
+  color: var(--accent-deep);
   background: rgba(255, 255, 255, 0.9);
 }
 
@@ -1594,7 +1594,7 @@ body.is-rtl .about-experience {
 }
 
 .featured-service-item.is-active .featured-service-arrow {
-  background: var(--accent);
+  background: var(--accent-deep);
   color: #fff;
   transform: scale(1.05) rotate(90deg);
 }
@@ -1720,7 +1720,7 @@ body.is-rtl .about-experience {
 .project-reels-sparkle {
   width: 0.95rem;
   height: 0.95rem;
-  color: var(--accent);
+  color: var(--accent-deep);
 }
 
 .project-reels-head h2 {
@@ -1735,7 +1735,7 @@ body.is-rtl .about-experience {
 }
 
 .project-reels-head h2 span {
-  color: var(--accent);
+  color: var(--accent-deep);
 }
 
 .project-reels-track-wrap {
@@ -2163,7 +2163,7 @@ body.is-rtl .about-experience {
   bottom: 4%;
   width: min(280px, 34vw);
   aspect-ratio: 1;
-  background-image: url("/portfolio/equipment-kit.jpeg");
+  background-image: url("/portfolio/equipment-kit-sm.webp");
   background-position: center;
   border-radius: 50%;
   mask-image: radial-gradient(circle, #000 40%, transparent 72%);
@@ -2174,7 +2174,7 @@ body.is-rtl .about-experience {
   top: 8%;
   width: min(340px, 38vw);
   aspect-ratio: 1;
-  background-image: url("/portfolio/floor-vacuum.jpeg");
+  background-image: url("/portfolio/floor-vacuum-sm.webp");
   background-position: center;
   border-radius: 50%;
   mask-image: radial-gradient(circle, #000 35%, transparent 70%);
@@ -2397,7 +2397,7 @@ body.is-rtl .about-experience {
   align-items: center;
   gap: 1.35rem;
   padding-inline: 0.85rem 1.35rem;
-  color: rgba(90, 100, 115, 0.28);
+  color: #6b7380;
   font-family: var(--font-body), sans-serif;
   font-size: clamp(2rem, 5.5vw, 3.6rem);
   font-weight: 800;
@@ -2411,7 +2411,7 @@ body.is-rtl .about-experience {
   width: 0.95rem;
   height: 0.95rem;
   flex-shrink: 0;
-  color: rgba(90, 100, 115, 0.32);
+  color: #6b7380;
 }
 
 @keyframes brandMarquee {
@@ -2492,7 +2492,7 @@ body.is-rtl .about-experience {
   position: absolute;
   top: 1.15rem;
   inset-inline-end: 1.25rem;
-  color: rgba(4, 3, 90, 0.12);
+  color: rgba(4, 3, 90, 0.45);
   font-family: var(--font-body), system-ui, sans-serif;
   font-size: 2.35rem;
   font-weight: 700;

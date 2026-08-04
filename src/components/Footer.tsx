@@ -9,7 +9,7 @@ import {
   MapPinIcon,
   WhatsAppIcon,
 } from "@/components/Icons";
-import { portfolio } from "@/lib/portfolio";
+import { portfolio, portfolioThumb } from "@/lib/portfolio";
 import { siteConfig } from "@/lib/site";
 
 export function Footer() {
@@ -19,6 +19,7 @@ export function Footer() {
   const navLinks = [
     { href: "/about", label: dict.nav.about },
     { href: "/services", label: dict.nav.services },
+    { href: "/blog", label: dict.nav.blog },
     { href: "/appointment", label: dict.nav.appointment },
     { href: "/faqs", label: dict.nav.faqs },
     { href: "/contact", label: dict.nav.contact },
@@ -46,10 +47,12 @@ export function Footer() {
     <footer className="site-footer">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src={portfolio.detailDoor}
+        src={portfolioThumb(portfolio.detailDoor)}
         alt=""
         className="footer-bg"
         aria-hidden
+        loading="lazy"
+        decoding="async"
       />
       <div className="footer-overlay" aria-hidden />
 

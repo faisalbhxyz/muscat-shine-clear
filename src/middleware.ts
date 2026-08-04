@@ -38,6 +38,13 @@ export function middleware(request: NextRequest) {
   const locale = getPreferredLocale(request);
   const url = request.nextUrl.clone();
   url.pathname = `/${locale}${pathname === "/" ? "" : pathname}`;
+
+  // Homepage: rewrite (no redirect) so Lighthouse/PSI avoid redirect latency.
+  // Other bare paths still redirect into the locale URL.
+  if (pathname === "/") {
+    return NextResponse.rewrite(url);
+  }
+
   return NextResponse.redirect(url);
 }
 

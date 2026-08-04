@@ -5,6 +5,7 @@ export const en: Dictionary = {
     home: "Home",
     about: "About Us",
     services: "Services",
+    blog: "Blog",
     appointment: "Appointment",
     faqs: "FAQs",
     contact: "Contact Us",
@@ -35,7 +36,7 @@ export const en: Dictionary = {
     whatsappUs: "WhatsApp Us",
     messageWhatsapp: "Message us on WhatsApp",
     ownersReply: "Owner's reply...",
-    readMoreReviews: "Read more",
+    readMoreReviews: "Read {name}'s Google review",
     breadcrumb: "Breadcrumb",
   },
   site: {
@@ -68,7 +69,7 @@ export const en: Dictionary = {
     residential: "Residential Cleaning",
     commercial: "Commercial Cleaning",
     yearsLabel: "Years of Experience",
-    cta: "Read More",
+    cta: "About Muscat Shine Clear",
   },
   purpose: {
     eyebrow: "About {name}",
@@ -338,6 +339,20 @@ export const en: Dictionary = {
       eyebrow: "FAQs",
       title: "Answers before you book",
       lead: "Quick answers about coverage, safety, booking, and services in Muscat.",
+    },
+    blog: {
+      metaTitle: "Cleaning Tips & Guides for Muscat Homes",
+      metaDesc:
+        "Practical Muscat cleaning guides from Muscat Shine Clear — villa deep cleaning, sofa shampooing, move-out checklists, floors, offices, and curtains since 2016.",
+      eyebrow: "Blog",
+      title: "Field notes from cleaning Muscat homes",
+      lead: "Honest, experience-based guides written from real jobs across Qurum, Al Khuwair, Seeb, The Wave, and beyond.",
+      readArticle: "Read article",
+      minRead: "min read",
+      publishedOn: "Published",
+      relatedService: "Related service",
+      bookCta: "Book this service",
+      moreArticles: "More articles",
     },
     serviceDetail: {
       eyebrow: "Service",

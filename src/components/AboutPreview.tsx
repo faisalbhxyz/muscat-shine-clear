@@ -3,24 +3,24 @@
 import Link from "next/link";
 import { BuildingIcon, HomeBroomIcon } from "@/components/Icons";
 import { useLocaleContext } from "@/components/LocaleProvider";
-import { portfolio } from "@/lib/portfolio";
+import { portfolio, portfolioThumb } from "@/lib/portfolio";
 import { siteConfig } from "@/lib/site";
 
 const collageImages = [
   {
-    src: portfolio.kitchen,
+    src: portfolioThumb(portfolio.kitchen),
     alt: "Kitchen deep cleaning by Muscat Shine Clear",
   },
   {
-    src: portfolio.teamEquipment,
+    src: portfolioThumb(portfolio.teamEquipment),
     alt: "Muscat Shine Clear technician with professional cleaning equipment",
   },
   {
-    src: portfolio.villaFloor,
+    src: portfolioThumb(portfolio.villaFloor),
     alt: "Villa floor cleaning team in Muscat",
   },
   {
-    src: portfolio.floorPolish,
+    src: portfolioThumb(portfolio.floorPolish),
     alt: "Floor polishing and shine finish",
   },
 ] as const;
@@ -50,7 +50,14 @@ export function AboutPreview() {
             {collageImages.map((image) => (
               <figure key={image.src} className="about-collage-cell">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={image.src} alt={image.alt} width={320} height={320} loading="lazy" />
+                <img
+                  src={image.src}
+                  alt={image.alt}
+                  width={320}
+                  height={320}
+                  loading="lazy"
+                  decoding="async"
+                />
               </figure>
             ))}
             <span className="about-collage-cross" aria-hidden />
