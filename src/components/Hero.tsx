@@ -1,26 +1,26 @@
-"use client";
-
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowIcon, WhatsAppIcon } from "@/components/Icons";
-import { useLocaleContext } from "@/components/LocaleProvider";
+import type { Dictionary } from "@/dictionaries/types";
+import type { Locale } from "@/lib/i18n/config";
+import { localePath } from "@/lib/i18n/path";
 import { portfolio } from "@/lib/portfolio";
 import { siteConfig } from "@/lib/site";
 
-export function Hero() {
-  const { dict, path } = useLocaleContext();
+export function Hero({ dict, locale }: { dict: Dictionary; locale: Locale }) {
+  const path = (href = "/") => localePath(locale, href);
 
   return (
     <section className="hero hero-cinematic">
       <div className="hero-media">
-        <Image
+        {/* Static WebP avoids /_next/image hop on the LCP path; already optimized (~60KB). */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
           src={portfolio.hero}
           alt={dict.hero.imageAlt}
-          fill
-          priority
+          width={640}
+          height={1138}
           fetchPriority="high"
-          sizes="100vw"
-          quality={72}
+          decoding="async"
         />
         <div className="hero-media-wash" />
       </div>

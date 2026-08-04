@@ -39,6 +39,15 @@ export function portfolioThumb(src: string) {
   return src.replace(/\.webp$/, "-sm.webp");
 }
 
+/** 9:16 crop matching reel-card aspect ratio (avoids LH image-aspect-ratio fails). */
+export function portfolioPortrait(src: string) {
+  const base = src
+    .replace("-hero.webp", ".webp")
+    .replace("-sm.webp", ".webp")
+    .replace(/\.webp$/, "");
+  return `${base}-9x16.webp`;
+}
+
 export const galleryShots = [
   {
     src: portfolio.floorPolish,

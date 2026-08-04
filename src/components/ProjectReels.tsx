@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { SparkleIcon } from "@/components/Icons";
 import { useLocaleContext } from "@/components/LocaleProvider";
-import { portfolioThumb, projectReels } from "@/lib/portfolio";
+import { portfolioPortrait, projectReels } from "@/lib/portfolio";
 import { siteConfig } from "@/lib/site";
 
 type Reel = (typeof projectReels)[number];
@@ -85,7 +85,7 @@ export function ProjectReels() {
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={portfolioThumb(reel.poster)}
+                  src={portfolioPortrait(reel.poster)}
                   alt=""
                   className="reel-card-bg"
                   loading="lazy"

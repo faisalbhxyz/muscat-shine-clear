@@ -3,24 +3,23 @@
 import Link from "next/link";
 import { BuildingIcon, HomeBroomIcon } from "@/components/Icons";
 import { useLocaleContext } from "@/components/LocaleProvider";
-import { portfolio, portfolioThumb } from "@/lib/portfolio";
 import { siteConfig } from "@/lib/site";
 
 const collageImages = [
   {
-    src: portfolioThumb(portfolio.kitchen),
+    src: "/portfolio/kitchen-deep-clean-sq.webp",
     alt: "Kitchen deep cleaning by Muscat Shine Clear",
   },
   {
-    src: portfolioThumb(portfolio.teamEquipment),
+    src: "/portfolio/team-equipment-sq.webp",
     alt: "Muscat Shine Clear technician with professional cleaning equipment",
   },
   {
-    src: portfolioThumb(portfolio.villaFloor),
+    src: "/portfolio/villa-floor-team-sq.webp",
     alt: "Villa floor cleaning team in Muscat",
   },
   {
-    src: portfolioThumb(portfolio.floorPolish),
+    src: "/portfolio/floor-polish-sq.webp",
     alt: "Floor polishing and shine finish",
   },
 ] as const;
@@ -53,8 +52,8 @@ export function AboutPreview() {
                 <img
                   src={image.src}
                   alt={image.alt}
-                  width={320}
-                  height={320}
+                  width={360}
+                  height={360}
                   loading="lazy"
                   decoding="async"
                 />

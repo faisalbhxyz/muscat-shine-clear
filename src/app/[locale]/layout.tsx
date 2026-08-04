@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Noto_Sans_Arabic, Bricolage_Grotesque, Manrope, Outfit } from "next/font/google";
+import { Noto_Sans_Arabic, Bricolage_Grotesque, Outfit } from "next/font/google";
 import { notFound } from "next/navigation";
 import { FloatingContact } from "@/components/FloatingContact";
 import { Footer } from "@/components/Footer";
@@ -14,9 +14,10 @@ import {
   type Locale,
 } from "@/lib/i18n/config";
 import { buildOrganizationJsonLd } from "@/lib/seo";
+import { portfolio } from "@/lib/portfolio";
 import { siteConfig } from "@/lib/site";
+import { DeferredStyles } from "@/components/DeferredStyles";
 import "../globals.css";
-import "../premium.css";
 
 const outfit = Outfit({
   variable: "--font-body",
@@ -35,20 +36,11 @@ const bricolage = Bricolage_Grotesque({
   adjustFontFallback: true,
 });
 
-const manrope = Manrope({
-  variable: "--font-subheading",
-  subsets: ["latin"],
-  display: "swap",
-  weight: "400",
-  preload: false,
-  adjustFontFallback: true,
-});
-
 const notoArabic = Noto_Sans_Arabic({
   variable: "--font-arabic",
   subsets: ["arabic"],
   display: "swap",
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "700"],
   preload: false,
   adjustFontFallback: true,
 });
@@ -115,7 +107,6 @@ export default async function LocaleLayout({
   const fontClasses = [
     outfit.variable,
     bricolage.variable,
-    manrope.variable,
     locale === "ar" ? notoArabic.variable : "",
     "h-full",
   ]
@@ -124,6 +115,16 @@ export default async function LocaleLayout({
 
   return (
     <html lang={localeHtmlLang[locale]} dir={dir} className={fontClasses}>
+      <head>
+        <link
+          rel="preload"
+          as="image"
+          href={portfolio.hero}
+          type="image/webp"
+          fetchPriority="high"
+        />
+        <DeferredStyles />
+      </head>
       <body className={`min-h-full antialiased${locale === "ar" ? " is-rtl" : ""}`}>
         <script
           type="application/ld+json"

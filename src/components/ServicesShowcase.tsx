@@ -48,7 +48,7 @@ export function ServicesShowcase() {
                   loading="lazy"
                   decoding="async"
                   width={640}
-                  height={480}
+                  height={360}
                 />
                 <span className="svc-tile-media-wash" aria-hidden />
                 <span className="svc-tile-index" aria-hidden>
