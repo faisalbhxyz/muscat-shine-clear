@@ -10,13 +10,10 @@ function absoluteUrl(path: string) {
   return `${siteConfig.url}${path.startsWith("/") ? path : `/${path}`}`;
 }
 
-function languageAlternates(path: string) {
+function sitemapLanguageAlternates(path: string) {
   return Object.fromEntries(
-    locales.map((locale) => [
-      locale,
-      absoluteUrl(localePath(locale, path)),
-    ]),
-  );
+    locales.map((locale) => [locale, absoluteUrl(localePath(locale, path))]),
+  ) as Record<string, string>;
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -42,7 +39,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         changeFrequency: page.changeFrequency,
         priority: page.priority,
         alternates: {
-          languages: languageAlternates(page.path),
+          languages: sitemapLanguageAlternates(page.path),
         },
       });
     }
@@ -56,7 +53,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         priority: 0.8,
         images: [absoluteUrl(service.image)],
         alternates: {
-          languages: languageAlternates(path),
+          languages: sitemapLanguageAlternates(path),
         },
       });
     }
@@ -70,7 +67,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         priority: 0.75,
         images: [absoluteUrl(post.image)],
         alternates: {
-          languages: languageAlternates(path),
+          languages: sitemapLanguageAlternates(path),
         },
       });
     }

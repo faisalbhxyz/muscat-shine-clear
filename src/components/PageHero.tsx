@@ -8,16 +8,22 @@ export function PageHero({
   title,
   lead,
   crumbs,
+  align = "start",
 }: {
   eyebrow: string;
   title: string;
   lead: string;
   crumbs?: { href: string; label: string }[];
+  align?: "start" | "center";
 }) {
   const { dict, path } = useLocaleContext();
 
   return (
-    <section className="page-hero">
+    <section
+      className={
+        align === "center" ? "page-hero page-hero-center" : "page-hero"
+      }
+    >
       <div className="container">
         {crumbs?.length ? (
           <nav className="breadcrumbs" aria-label={dict.common.breadcrumb}>

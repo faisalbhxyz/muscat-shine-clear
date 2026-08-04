@@ -27,6 +27,7 @@ export function BlogPostContent({ post }: { post: BlogPost }) {
         eyebrow={p.eyebrow}
         title={post.title}
         lead={post.description}
+        align="center"
         crumbs={[
           { href: "/blog", label: dict.nav.blog },
           { href: `/blog/${post.slug}`, label: post.title },
@@ -35,7 +36,7 @@ export function BlogPostContent({ post }: { post: BlogPost }) {
 
       <article className="section">
         <div className="container blog-post">
-          <p className="blog-meta blog-meta-lg">
+          <p className="blog-meta blog-meta-lg blog-meta-center">
             <span>
               {p.publishedOn}{" "}
               <time dateTime={post.publishedAt}>

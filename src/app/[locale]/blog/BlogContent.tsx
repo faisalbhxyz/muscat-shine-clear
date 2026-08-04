@@ -19,6 +19,7 @@ export function BlogContent() {
         eyebrow={p.eyebrow}
         title={p.title}
         lead={p.lead}
+        align="center"
         crumbs={[{ href: "/blog", label: dict.nav.blog }]}
       />
 

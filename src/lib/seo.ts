@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
+import type { BlogPost } from "@/lib/blog";
 import { siteConfig, serviceAreas } from "@/lib/site";
 import { services } from "@/lib/services";
 import { faqs } from "@/lib/content";
+import { locales, type Locale } from "@/lib/i18n/config";
+import { localePath } from "@/lib/i18n/path";
 
 const defaultDescription =
   "Muscat Shine Clear has served Muscat since 2016 with professional villa, apartment, office, sofa, carpet, floor, curtain, outdoor, and pest control cleaning services across Oman.";
@@ -66,6 +69,50 @@ export const defaultMetadata: Metadata = {
     shortcut: "/favicon.png",
   },
 };
+
+function absoluteUrl(path: string) {
+  if (path.startsWith("http")) return path;
+  return `${siteConfig.url}${path.startsWith("/") ? path : `/${path}`}`;
+}
+
+/** hreflang map for a locale-agnostic path like `/blog` or `/blog/slug`. */
+export function languageAlternates(path = "/"): Metadata["alternates"] {
+  const languages: Record<string, string> = {
+    "x-default": absoluteUrl(localePath("en", path)),
+  };
+  for (const locale of locales) {
+    languages[locale] = absoluteUrl(localePath(locale, path));
+  }
+  return { languages };
+}
+
+function countWords(post: BlogPost) {
+  const text = [
+    post.title,
+    post.description,
+    ...post.sections.flatMap((section) => [
+      section.heading ?? "",
+      ...section.paragraphs,
+      ...(section.bullets ?? []),
+    ]),
+  ].join(" ");
+
+  return text
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean).length;
+}
+
+function articleBody(post: BlogPost) {
+  return post.sections
+    .flatMap((section) => {
+      const parts = [...section.paragraphs];
+      if (section.heading) parts.unshift(section.heading);
+      if (section.bullets?.length) parts.push(section.bullets.join(" "));
+      return parts;
+    })
+    .join("\n\n");
+}
 
 export function buildOrganizationJsonLd() {
   return {
@@ -220,43 +267,164 @@ export function buildServiceJsonLd(slug: string) {
   };
 }
 
-export function buildBlogPostJsonLd(
-  post: {
-    slug: string;
-    title: string;
-    description: string;
-    publishedAt: string;
-    image: string;
-  },
-  locale: string,
-) {
-  const path = `/${locale}/blog/${post.slug}`;
+export function buildBlogPostJsonLd(post: BlogPost, locale: Locale) {
+  const path = localePath(locale, `/blog/${post.slug}`);
+  const pageUrl = absoluteUrl(path);
+  const imageUrl = absoluteUrl(post.image);
+  const relatedService = post.relatedServiceSlug
+    ? services.find((service) => service.slug === post.relatedServiceSlug)
+    : undefined;
+  const homeLabel = locale === "ar" ? "الرئيسية" : "Home";
+  const blogLabel = locale === "ar" ? "المدونة" : "Blog";
+
   return {
     "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: post.title,
-    description: post.description,
-    image: [`${siteConfig.url}${post.image}`],
-    datePublished: post.publishedAt,
-    dateModified: post.publishedAt,
-    author: {
-      "@type": "Organization",
-      name: siteConfig.name,
-      url: siteConfig.url,
-    },
-    publisher: {
-      "@type": "Organization",
-      name: siteConfig.name,
-      logo: {
-        "@type": "ImageObject",
-        url: `${siteConfig.url}/logo.png`,
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": `${pageUrl}#article`,
+        headline: post.title,
+        name: post.title,
+        description: post.description,
+        articleBody: articleBody(post),
+        image: [
+          {
+            "@type": "ImageObject",
+            url: imageUrl,
+            caption: post.imageAlt,
+          },
+        ],
+        datePublished: `${post.publishedAt}T08:00:00+04:00`,
+        dateModified: `${post.publishedAt}T08:00:00+04:00`,
+        timeRequired: `PT${post.readingMinutes}M`,
+        wordCount: countWords(post),
+        keywords: post.keywords.join(", "),
+        articleSection: "Cleaning Guides",
+        inLanguage: locale === "ar" ? "ar-OM" : "en-OM",
+        isAccessibleForFree: true,
+        url: pageUrl,
+        mainEntityOfPage: {
+          "@type": "WebPage",
+          "@id": pageUrl,
+        },
+        isPartOf: {
+          "@type": "Blog",
+          "@id": absoluteUrl(localePath(locale, "/blog")),
+          name: `${siteConfig.name} Blog`,
+        },
+        author: {
+          "@type": "Organization",
+          "@id": `${siteConfig.url}/#business`,
+          name: siteConfig.name,
+          url: siteConfig.url,
+        },
+        publisher: {
+          "@type": "Organization",
+          "@id": `${siteConfig.url}/#business`,
+          name: siteConfig.name,
+          logo: {
+            "@type": "ImageObject",
+            url: `${siteConfig.url}/logo.png`,
+          },
+        },
+        about: relatedService
+          ? {
+              "@type": "Service",
+              name: relatedService.title,
+              url: absoluteUrl(
+                localePath(locale, `/services/${relatedService.slug}`),
+              ),
+            }
+          : {
+              "@type": "Thing",
+              name: "Professional cleaning services in Muscat",
+            },
+        speakable: {
+          "@type": "SpeakableSpecification",
+          cssSelector: [".page-hero h1", ".page-hero-lead"],
+        },
       },
-    },
-    mainEntityOfPage: {
-      "@type": "WebPage",
-      "@id": `${siteConfig.url}${path}`,
-    },
-    inLanguage: locale === "ar" ? "ar-OM" : "en-OM",
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${pageUrl}#breadcrumb`,
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: homeLabel,
+            item: absoluteUrl(localePath(locale, "/")),
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: blogLabel,
+            item: absoluteUrl(localePath(locale, "/blog")),
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: post.title,
+            item: pageUrl,
+          },
+        ],
+      },
+    ],
+  };
+}
+
+export function buildBlogIndexJsonLd(
+  posts: BlogPost[],
+  locale: Locale,
+  copy: { title: string; description: string },
+) {
+  const path = localePath(locale, "/blog");
+  const pageUrl = absoluteUrl(path);
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": pageUrl,
+        name: copy.title,
+        description: copy.description,
+        url: pageUrl,
+        inLanguage: locale === "ar" ? "ar-OM" : "en-OM",
+        isPartOf: { "@id": `${siteConfig.url}/#website` },
+        about: {
+          "@type": "Thing",
+          name: "Cleaning guides for Muscat homes and businesses",
+        },
+        mainEntity: {
+          "@type": "ItemList",
+          numberOfItems: posts.length,
+          itemListElement: posts.map((post, index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            url: absoluteUrl(localePath(locale, `/blog/${post.slug}`)),
+            name: post.title,
+          })),
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${pageUrl}#breadcrumb`,
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: locale === "ar" ? "الرئيسية" : "Home",
+            item: absoluteUrl(localePath(locale, "/")),
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: locale === "ar" ? "المدونة" : "Blog",
+            item: pageUrl,
+          },
+        ],
+      },
+    ],
   };
 }
 
@@ -264,19 +432,83 @@ export function pageMetadata({
   title,
   description,
   path,
+  unlocalizedPath,
 }: {
   title: string;
   description: string;
   path: string;
+  /** Locale-agnostic path for hreflang, e.g. `/blog` or `/services/slug`. */
+  unlocalizedPath?: string;
 }): Metadata {
+  const hreflangPath =
+    unlocalizedPath ?? (path.replace(/^\/(en|ar)/, "") || "/");
+
   return {
     title,
     description,
-    alternates: { canonical: path },
+    alternates: {
+      canonical: path,
+      ...languageAlternates(hreflangPath),
+    },
     openGraph: {
       title: `${title} | ${siteConfig.name}`,
       description,
-      url: `${siteConfig.url}${path}`,
+      url: absoluteUrl(path),
+    },
+  };
+}
+
+export function blogPostMetadata(post: BlogPost, locale: Locale): Metadata {
+  const path = localePath(locale, `/blog/${post.slug}`);
+  const pageUrl = absoluteUrl(path);
+  const title = post.title;
+  const description = post.description;
+
+  return {
+    title,
+    description,
+    keywords: post.keywords,
+    authors: [{ name: siteConfig.name, url: siteConfig.url }],
+    category: "Cleaning Guides",
+    alternates: {
+      canonical: path,
+      ...languageAlternates(`/blog/${post.slug}`),
+    },
+    openGraph: {
+      type: "article",
+      title: `${title} | ${siteConfig.name}`,
+      description,
+      url: pageUrl,
+      siteName: siteConfig.name,
+      locale: locale === "ar" ? "ar_OM" : "en_OM",
+      publishedTime: `${post.publishedAt}T08:00:00+04:00`,
+      modifiedTime: `${post.publishedAt}T08:00:00+04:00`,
+      authors: [siteConfig.name],
+      section: "Cleaning Guides",
+      tags: post.keywords,
+      images: [
+        {
+          url: post.image,
+          alt: post.imageAlt,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} | ${siteConfig.name}`,
+      description,
+      images: [post.image],
+    },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+        "max-video-preview": -1,
+      },
     },
   };
 }

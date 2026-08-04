@@ -4,9 +4,7 @@ import { BlogPostContent } from "./BlogPostContent";
 import { blogPosts } from "@/lib/blog";
 import { isLocale, locales, type Locale } from "@/lib/i18n/config";
 import { getLocalizedBlogPost } from "@/lib/i18n/blog";
-import { localePath } from "@/lib/i18n/path";
-import { buildBlogPostJsonLd } from "@/lib/seo";
-import { siteConfig } from "@/lib/site";
+import { blogPostMetadata, buildBlogPostJsonLd } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -22,22 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = getLocalizedBlogPost(slug, locale);
   if (!post) return {};
 
-  const path = localePath(locale, `/blog/${post.slug}`);
-
-  return {
-    title: post.title,
-    description: post.description,
-    keywords: post.keywords,
-    alternates: { canonical: path },
-    openGraph: {
-      type: "article",
-      title: `${post.title} | ${siteConfig.name}`,
-      description: post.description,
-      url: `${siteConfig.url}${path}`,
-      publishedTime: post.publishedAt,
-      images: [{ url: post.image, alt: post.imageAlt }],
-    },
-  };
+  return blogPostMetadata(post, locale);
 }
 
 export default async function BlogPostPage({ params }: Props) {

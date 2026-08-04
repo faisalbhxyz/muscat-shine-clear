@@ -424,6 +424,173 @@ export const blogPosts: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "outdoor-pool-garden-cleaning-muscat",
+    title: "Pool, Patio & Garden Cleaning in Muscat: Outdoor Spaces That Match the Villa",
+    description:
+      "Sand, algae, and dusty furniture turn Muscat outdoor areas dull fast. See how professional pool surround and garden cleaning brings the exterior back in line with the indoors.",
+    publishedAt: "2026-08-18",
+    readingMinutes: 6,
+    image: portfolio.outdoor,
+    imageAlt: "Outdoor pool and patio cleaning service in Muscat",
+    relatedServiceSlug: "outdoor-area-cleaning",
+    keywords: [
+      "pool cleaning Muscat",
+      "garden cleaning Muscat",
+      "patio cleaning Oman",
+      "outdoor cleaning Muscat",
+    ],
+    sections: [
+      {
+        paragraphs: [
+          "A villa in Al Mouj can look perfect inside and still feel unfinished the moment guests step onto a dusty patio. In Muscat, outdoor living spaces collect sand, bird droppings, algae around wet zones, and a grey film on outdoor furniture faster than most people expect.",
+          "We clean pool surrounds, gardens, terraces, and entrances so the outside of the home matches the standard you already expect indoors.",
+        ],
+      },
+      {
+        heading: "What outdoor cleaning usually covers",
+        paragraphs: [
+          "Pool decks and surrounds need careful washing without leaving slippery residue. Patios and garden pathways need sand removal from joints and corners. Entrances and driveways set the first impression before anyone reaches the door.",
+        ],
+        bullets: [
+          "Pool deck and surround cleaning",
+          "Patio and terrace washing",
+          "Garden pathway detailing",
+          "Outdoor furniture wipe-down",
+          "Entrance and driveway freshening",
+        ],
+      },
+      {
+        heading: "Why Muscat exteriors need a different rhythm",
+        paragraphs: [
+          "Shamal dust, coastal salt air, and irrigation splash marks are part of life here. A quick hose-down pushes grit around; it does not lift the film that makes stone and tiles look tired. Professional outdoor cleaning focuses on surfaces people walk on, sit on, and photograph.",
+        ],
+      },
+      {
+        heading: "Best times to book",
+        paragraphs: [
+          "Before weekend hosting. After a dusty week. When you reopen a villa after travel. Or when you are listing a property and want the courtyard to look cared for in listing photos.",
+        ],
+      },
+      {
+        heading: "Refresh your outdoor living space",
+        paragraphs: [
+          "Send photos of the pool area, patio, or garden and mention the villa location. Muscat Shine Clear will advise what is needed and schedule a visit that fits your household.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "pest-control-muscat-homes-safe-practical",
+    title: "Pest Control in Muscat Homes: Safe, Practical Protection That Lasts",
+    description:
+      "Ants in the kitchen, cockroaches after rain, or insects around outdoor bins — learn how professional pest control in Muscat works when safety and lasting results both matter.",
+    publishedAt: "2026-09-02",
+    readingMinutes: 6,
+    image: portfolio.equipmentKit,
+    imageAlt: "Professional pest control equipment prepared for Muscat Shine Clear jobs",
+    relatedServiceSlug: "pest-control",
+    keywords: [
+      "pest control Muscat",
+      "home pest control Oman",
+      "cockroach control Muscat",
+      "ant treatment Muscat",
+    ],
+    sections: [
+      {
+        paragraphs: [
+          "Most Muscat homeowners do not call for pest control because of one insect. They call when the same problem keeps coming back — ants on the kitchen counter after groceries, cockroaches near wet bathrooms, or activity around outdoor bins after a warm week.",
+          "We treat homes and businesses with a safety-first plan: inspect, target, explain, and leave clear aftercare so the result lasts longer than a quick spray.",
+        ],
+      },
+      {
+        heading: "Inspection before treatment",
+        paragraphs: [
+          "Guessing wastes product and time. We look at kitchens, under-sink cabinets, bathrooms, utility rooms, and outdoor perimeters where pests enter. Knowing the entry points matters as much as the treatment itself.",
+        ],
+      },
+      {
+        heading: "What families usually ask us",
+        paragraphs: [
+          "Is it safe for kids and pets? How soon can we cook again? Do we need to leave the house? We answer those questions before we start, then brief you on drying times and simple prevention steps.",
+        ],
+        bullets: [
+          "Targeted indoor treatments where needed",
+          "Outdoor perimeter options for recurring activity",
+          "Clear safety guidance for occupants",
+          "Prevention tips that reduce repeat visits",
+        ],
+      },
+      {
+        heading: "Prevention is part of the job",
+        paragraphs: [
+          "Sealing food, fixing slow drains, and keeping outdoor bins closed do more than people think. A good pest control visit includes practical advice — not only chemical treatment.",
+        ],
+      },
+      {
+        heading: "Book a pest control visit",
+        paragraphs: [
+          "Tell us what you are seeing, which rooms are affected, and your area in Muscat. We will recommend a clear plan and schedule Muscat Shine Clear at a time that works for your home or business.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "kitchen-deep-cleaning-muscat-grease-guide",
+    title: "Kitchen Deep Cleaning in Muscat: How We Beat Stubborn Grease",
+    description:
+      "Extractor grease, sticky cabinets, and behind-fridge dust are the real kitchen problem in Muscat. Here is how a professional deep clean resets the heart of the home.",
+    publishedAt: "2026-09-15",
+    readingMinutes: 7,
+    image: portfolio.kitchen,
+    imageAlt: "Kitchen cabinet deep cleaning by Muscat Shine Clear in Muscat",
+    relatedServiceSlug: "villa-apartment-deep-cleaning",
+    keywords: [
+      "kitchen deep cleaning Muscat",
+      "kitchen degreasing Oman",
+      "cooker hood cleaning Muscat",
+      "home kitchen cleaning Muscat",
+    ],
+    sections: [
+      {
+        paragraphs: [
+          "If there is one room that reveals whether a clean was thorough, it is the kitchen. In Muscat homes — from Qurum apartments to Al Khuwair villas — cooking oil, AC dust, and daily traffic combine into a sticky film on cabinets, splashbacks, and extractor covers.",
+          "A wipe with a kitchen spray is not the same as degreasing. This is how we approach a real kitchen deep clean.",
+        ],
+      },
+      {
+        heading: "The spots homeowners miss",
+        paragraphs: [
+          "The top of wall cabinets. The gap behind the fridge. The cooker hood filter. The under-sink cabinet that smells damp. And the floor edge where tiles meet the kickboard. These are the details that make a kitchen feel truly reset.",
+        ],
+        bullets: [
+          "Cabinet faces and handles",
+          "Splashbacks and cooker zones",
+          "Extractor and hood detailing",
+          "Appliance exteriors and accessible sides",
+          "Floor edges, corners, and under movable units",
+        ],
+      },
+      {
+        heading: "Why grease returns so fast here",
+        paragraphs: [
+          "Closed kitchens with strong AC circulation still circulate cooking vapor. Open-plan villas spread that film onto nearby dining furniture. Without periodic degreasing, the kitchen looks “okay” until sunlight hits the cabinets and every smear shows.",
+        ],
+      },
+      {
+        heading: "Pair it with a full home deep clean",
+        paragraphs: [
+          "Many clients book kitchen-focused attention as part of villa or apartment deep cleaning — especially before Eid hosting, move-in, or after months of heavy cooking. Bathrooms usually get the same intense pass in the same visit.",
+        ],
+      },
+      {
+        heading: "Ready for a kitchen that feels new again?",
+        paragraphs: [
+          "Send a few photos of the cooker area and cabinets. Muscat Shine Clear will confirm the scope, quote clearly, and schedule a deep clean that starts where grease actually hides.",
+        ],
+      },
+    ],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
