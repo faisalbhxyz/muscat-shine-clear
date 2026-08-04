@@ -9,6 +9,7 @@ import { CtaBand } from "@/components/CtaBand";
 import { PageHero } from "@/components/PageHero";
 import { Testimonials } from "@/components/Testimonials";
 import { useLocaleContext } from "@/components/LocaleProvider";
+import { fillYear } from "@/lib/i18n/bidi";
 import { siteConfig } from "@/lib/site";
 
 export default function AboutPageClient() {
@@ -20,7 +21,7 @@ export default function AboutPageClient() {
       <PageHero
         eyebrow={p.eyebrow}
         title={p.title}
-        lead={p.lead.replace("{year}", String(siteConfig.foundedYear))}
+        lead={fillYear(p.lead, siteConfig.foundedYear)}
         crumbs={[{ href: "/about", label: dict.nav.about }]}
       />
 
@@ -30,7 +31,7 @@ export default function AboutPageClient() {
         <div className="container content-grid">
           <div className="prose-block">
             <h2>{p.h2}</h2>
-            <p>{p.p1.replace("{year}", String(siteConfig.foundedYear))}</p>
+            <p>{fillYear(p.p1, siteConfig.foundedYear)}</p>
             <p>{p.p2}</p>
             <ul className="check-list">
               <li>

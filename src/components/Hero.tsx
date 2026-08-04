@@ -16,11 +16,13 @@ export function Hero({ dict, locale }: { dict: Dictionary; locale: Locale }) {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={portfolio.hero}
+          srcSet={`${portfolio.heroMobile} 480w, ${portfolio.hero} 640w`}
+          sizes="(max-width: 480px) 100vw, 640px"
           alt={dict.hero.imageAlt}
           width={640}
           height={1138}
           fetchPriority="high"
-          decoding="async"
+          decoding="sync"
         />
         <div className="hero-media-wash" />
       </div>

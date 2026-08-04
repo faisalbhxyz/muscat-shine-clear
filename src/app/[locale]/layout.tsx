@@ -23,7 +23,8 @@ const outfit = Outfit({
   variable: "--font-body",
   subsets: ["latin"],
   display: "swap",
-  preload: true,
+  // LCP is the hero image — don't let the body font steal bandwidth.
+  preload: false,
   adjustFontFallback: true,
 });
 
@@ -32,7 +33,8 @@ const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
   weight: ["700"],
   display: "swap",
-  preload: true,
+  // Don't compete with the LCP hero image on the critical path.
+  preload: false,
   adjustFontFallback: true,
 });
 
@@ -116,6 +118,13 @@ export default async function LocaleLayout({
   return (
     <html lang={localeHtmlLang[locale]} dir={dir} className={fontClasses}>
       <head>
+        {/* Critical hero CSS so LCP image can paint before the main stylesheet */}
+        <style
+          dangerouslySetInnerHTML={{
+            __html:
+              ".hero-cinematic{position:relative;display:flex;align-items:flex-end;min-height:calc(100svh - 4.25rem - 3.6rem);padding:0;overflow:clip;background:#04035a}.hero-media{position:absolute;inset:0;z-index:0}.hero-media img{width:100%;height:100%;object-fit:cover;object-position:72% center}.hero-content{position:relative;z-index:1;padding-block:2.5rem 2.75rem}.hero-cinematic .hero-brand{display:flex;flex-direction:column;margin:0 0 1rem;max-width:11ch;font-size:clamp(2.15rem,11vw,5.75rem);font-weight:700;letter-spacing:-.035em;line-height:.94;color:#fff}.hero-brand-accent{color:#00ddfd}.hero-cinematic .hero-lead{margin:0 0 1.35rem;max-width:34ch;color:rgba(255,255,255,.92)}.hero-cinematic .hero-ctas{display:flex;flex-direction:column;gap:.75rem}",
+          }}
+        />
         <link
           rel="preload"
           as="image"
@@ -126,16 +135,17 @@ export default async function LocaleLayout({
         <DeferredStyles />
       </head>
       <body className={`min-h-full antialiased${locale === "ar" ? " is-rtl" : ""}`}>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
         <LocaleProvider locale={locale} dict={dict}>
           <Header />
           <main>{children}</main>
           <Footer />
           <FloatingContact />
         </LocaleProvider>
+        {/* After LCP content so HTML parsing isn't blocked by a large JSON blob */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
       </body>
     </html>
   );

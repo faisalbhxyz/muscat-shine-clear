@@ -10,6 +10,7 @@ import {
   WhatsAppIcon,
 } from "@/components/Icons";
 import { portfolio, portfolioThumb } from "@/lib/portfolio";
+import { fillYear } from "@/lib/i18n/bidi";
 import { siteConfig } from "@/lib/site";
 
 export function Footer() {
@@ -62,12 +63,7 @@ export function Footer() {
             <Link href={path("/")} className="footer-logo-card" aria-label={siteConfig.name}>
               <BrandLogo className="brand-logo brand-logo-footer" />
             </Link>
-            <p>
-              {dict.site.footerBlurb.replace(
-                "{year}",
-                String(siteConfig.foundedYear),
-              )}
-            </p>
+            <p>{fillYear(dict.site.footerBlurb, siteConfig.foundedYear)}</p>
           </div>
 
           <nav className="footer-nav" aria-label="Footer">
@@ -114,9 +110,10 @@ export function Footer() {
 
         <div className="footer-bottom">
           <p>
-            {dict.site.footerCopyright
-              .replace("{year}", String(year))
-              .replace("{name}", siteConfig.name)}
+            {fillYear(dict.site.footerCopyright, year).replace(
+              "{name}",
+              siteConfig.name,
+            )}
           </p>
         </div>
       </div>

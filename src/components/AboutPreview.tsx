@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { BuildingIcon, HomeBroomIcon } from "@/components/Icons";
 import { useLocaleContext } from "@/components/LocaleProvider";
+import { fillYear } from "@/lib/i18n/bidi";
 import { siteConfig } from "@/lib/site";
 
 const collageImages = [
@@ -25,7 +26,7 @@ const collageImages = [
 ] as const;
 
 function parseUnderlinedTitle(template: string, year: string) {
-  const text = template.replaceAll("{year}", year);
+  const text = fillYear(template, year);
   const match = text.match(/^(.*)\{underline\}(.+)\{\/underline\}(.*)$/);
   if (!match) {
     return { before: text, underline: "", after: "" };

@@ -6,7 +6,7 @@ export function DeferredStyles() {
       <script
         dangerouslySetInnerHTML={{
           __html:
-            "document.getElementById('premium-css').onload=function(){this.media='all'};",
+            "(function(l){function f(){l.media='all'}if(!l)return;l.onload=f;if(l.sheet)f()})(document.getElementById('premium-css'));",
         }}
       />
       <noscript>

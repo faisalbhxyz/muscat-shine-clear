@@ -1,6 +1,7 @@
 /** Real Muscat Shine Clear job portfolio photos */
 export const portfolio = {
   hero: "/portfolio/team-entrance-hero.webp",
+  heroMobile: "/portfolio/team-entrance-hero-480.webp",
   villaFloor: "/portfolio/villa-floor-team.webp",
   kitchen: "/portfolio/kitchen-deep-clean.webp",
   office: "/portfolio/office-ceiling.webp",

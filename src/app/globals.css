@@ -98,6 +98,91 @@ body.is-rtl .svc-tiles-lead {
   font-family: var(--font-arabic), var(--font-subheading), sans-serif;
 }
 
+/* Arabic script breaks with Latin-tuned tracking / uppercase / tight ch widths */
+body.is-rtl h1,
+body.is-rtl h2,
+body.is-rtl h3,
+body.is-rtl .hero-brand,
+body.is-rtl .hero-lead,
+body.is-rtl .section-lead,
+body.is-rtl .page-hero-lead,
+body.is-rtl .about-agency-copy h2,
+body.is-rtl .about-agency-lead,
+body.is-rtl .about-agency-eyebrow,
+body.is-rtl .about-experience-num,
+body.is-rtl .svc-tiles-intro-copy h2,
+body.is-rtl .svc-tiles-lead,
+body.is-rtl .svc-tiles-eyebrow,
+body.is-rtl .featured-services-head h2,
+body.is-rtl .featured-services-eyebrow,
+body.is-rtl .featured-service-name,
+body.is-rtl .project-reels-head h2,
+body.is-rtl .project-reels-eyebrow,
+body.is-rtl .reliable-copy h2,
+body.is-rtl .reliable-lead,
+body.is-rtl .reliable-eyebrow,
+body.is-rtl .process-head h2,
+body.is-rtl .how-head h2,
+body.is-rtl .google-reviews-head h2,
+body.is-rtl .areas-head h2,
+body.is-rtl .faq-preview-head h2,
+body.is-rtl .cta-band h2,
+body.is-rtl .page-hero h1,
+body.is-rtl .eyebrow {
+  letter-spacing: 0;
+}
+
+body.is-rtl .eyebrow,
+body.is-rtl .svc-tiles-eyebrow,
+body.is-rtl .featured-services-eyebrow,
+body.is-rtl .project-reels-eyebrow,
+body.is-rtl .reliable-eyebrow,
+body.is-rtl .process-eyebrow,
+body.is-rtl .how-eyebrow {
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+
+body.is-rtl .about-agency-copy h2,
+body.is-rtl .svc-tiles-intro-copy h2,
+body.is-rtl .featured-services-head h2,
+body.is-rtl .project-reels-head h2,
+body.is-rtl .reliable-copy h2,
+body.is-rtl .google-reviews-head h2 {
+  max-width: min(22ch, 100%);
+  line-height: 1.35;
+}
+
+body.is-rtl .about-agency-underline {
+  white-space: nowrap;
+  display: inline-block;
+}
+
+body.is-rtl .about-agency-underline::after {
+  bottom: -0.12em;
+  height: 0.14em;
+}
+
+body.is-rtl .hero-cinematic .hero-lead {
+  max-width: 42ch;
+  line-height: 1.65;
+}
+
+body.is-rtl .featured-service-item.is-active .featured-service-arrow {
+  transform: scale(1.05) rotate(-90deg);
+}
+
+@media (min-width: 900px) {
+  body.is-rtl .featured-service-item.is-active .featured-service-arrow {
+    transform: scale(1.05);
+  }
+}
+
+body.is-rtl .hero-cinematic .hero-brand {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
 /* Language switcher — flag + code dropdown */
 .lang-switcher {
   position: relative;
@@ -864,7 +949,7 @@ body.is-rtl .hero-media img {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  animation: riseIn 0.55s ease both;
+  /* entrance animation removed for LCP/SI */
 }
 
 .service-tile-media {

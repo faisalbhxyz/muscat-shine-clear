@@ -17,9 +17,10 @@ function PlayIcon() {
 }
 
 export function ProjectReels() {
-  const { dict } = useLocaleContext();
+  const { dict, locale } = useLocaleContext();
   const scrollerRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState<Reel | null>(null);
+  const isRtl = locale === "ar";
 
   useEffect(() => {
     if (!active) return;
@@ -38,7 +39,9 @@ export function ProjectReels() {
   function scrollBy(direction: -1 | 1) {
     const node = scrollerRef.current;
     if (!node) return;
-    node.scrollBy({ left: direction * Math.min(320, node.clientWidth * 0.7), behavior: "smooth" });
+    const delta = direction * Math.min(320, node.clientWidth * 0.7);
+    // RTL overflow scrollers invert physical `left` relative to visual prev/next.
+    node.scrollBy({ left: isRtl ? -delta : delta, behavior: "smooth" });
   }
 
   return (
