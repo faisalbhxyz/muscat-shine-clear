@@ -45,3 +45,11 @@ next-env.d.ts
 /Muscat Shine Clean.png
 /muscat favicon.png
 /.logo-preview.png
+
+# OpenNext
+.open-next
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
