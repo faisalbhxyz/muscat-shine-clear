@@ -82,8 +82,6 @@
   height: 100%;
   object-fit: cover;
   object-position: 72% center;
-  transform: scale(1.02);
-  transform-origin: 70% 40%;
 }
 
 .hero-media-wash {
@@ -121,6 +119,7 @@ body.is-rtl .hero-media img {
 
 @media (prefers-reduced-motion: no-preference) and (min-width: 900px) {
   .hero-media img {
+    transform-origin: 70% 40%;
     animation: heroDrift 28s ease-in-out infinite alternate;
   }
 }
@@ -781,7 +780,7 @@ body.is-rtl .svc-tile {
     2% 35%,
     39% 35%
   );
-  /* infinite opacity pulse removed — hurts mobile SI / compositor work */
+  animation: sparkPulse 2.8s ease-in-out infinite;
   filter: drop-shadow(0 0 8px rgba(125, 255, 178, 0.45));
 }
 

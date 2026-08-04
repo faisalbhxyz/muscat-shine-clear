@@ -786,8 +786,7 @@ h4 {
   height: 100%;
   object-fit: cover;
   object-position: 72% center;
-  transform: scale(1.02);
-  transform-origin: 70% 40%;
+  /* Avoid transform on the LCP image on mobile; desktop drift still applies below */
 }
 
 .hero-media-wash {
@@ -825,6 +824,7 @@ body.is-rtl .hero-media img {
 
 @media (prefers-reduced-motion: no-preference) and (min-width: 900px) {
   .hero-media img {
+    transform-origin: 70% 40%;
     animation: heroDrift 28s ease-in-out infinite alternate;
   }
 }
@@ -923,6 +923,11 @@ body.is-rtl .hero-media img {
   }
 }
 
+
+.home-below-fold {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 4200px;
+}
 
 .about-collage-cell {
   margin: 0;

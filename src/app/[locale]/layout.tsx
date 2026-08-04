@@ -122,7 +122,7 @@ export default async function LocaleLayout({
         <style
           dangerouslySetInnerHTML={{
             __html:
-              ".hero-cinematic{position:relative;display:flex;align-items:flex-end;min-height:calc(100svh - 4.25rem - 3.6rem);padding:0;overflow:clip;background:#04035a}.hero-media{position:absolute;inset:0;z-index:0}.hero-media img{width:100%;height:100%;object-fit:cover;object-position:72% center}.hero-content{position:relative;z-index:1;padding-block:2.5rem 2.75rem}.hero-cinematic .hero-brand{display:flex;flex-direction:column;margin:0 0 1rem;max-width:11ch;font-size:clamp(2.15rem,11vw,5.75rem);font-weight:700;letter-spacing:-.035em;line-height:.94;color:#fff}.hero-brand-accent{color:#00ddfd}.hero-cinematic .hero-lead{margin:0 0 1.35rem;max-width:34ch;color:rgba(255,255,255,.92)}.hero-cinematic .hero-ctas{display:flex;flex-direction:column;gap:.75rem}",
+              ".hero-cinematic{position:relative;display:flex;align-items:flex-end;min-height:calc(100svh - 4.25rem - 3.6rem);padding:0;overflow:clip;background:#04035a}.hero-media{position:absolute;inset:0;z-index:0}.hero-media img{width:100%;height:100%;object-fit:cover;object-position:72% center;display:block}.hero-content{position:relative;z-index:1;padding-block:2.5rem 2.75rem}.hero-cinematic .hero-brand{display:flex;flex-direction:column;margin:0 0 1rem;max-width:11ch;font-size:clamp(2.15rem,11vw,5.75rem);font-weight:700;letter-spacing:-.035em;line-height:.94;color:#fff}.hero-brand-accent{color:#00ddfd}.hero-cinematic .hero-lead{margin:0 0 1.35rem;max-width:34ch;color:rgba(255,255,255,.92)}.hero-cinematic .hero-ctas{display:flex;flex-direction:column;gap:.75rem}",
           }}
         />
         <link

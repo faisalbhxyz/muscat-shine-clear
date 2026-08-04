@@ -12,12 +12,10 @@ export function Hero({ dict, locale }: { dict: Dictionary; locale: Locale }) {
   return (
     <section className="hero hero-cinematic">
       <div className="hero-media">
-        {/* Static WebP avoids /_next/image hop on the LCP path; already optimized (~60KB). */}
+        {/* Static WebP avoids /_next/image hop on the LCP path; already optimized (~30KB). */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={portfolio.hero}
-          srcSet={`${portfolio.heroMobile} 480w, ${portfolio.hero} 640w`}
-          sizes="(max-width: 480px) 100vw, 640px"
           alt={dict.hero.imageAlt}
           width={640}
           height={1138}
