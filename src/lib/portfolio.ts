@@ -2,6 +2,7 @@
 export const portfolio = {
   hero: "/portfolio/team-entrance-hero.webp",
   heroLcp: "/portfolio/team-entrance-hero-lcp.webp",
+  heroDesktop: "/portfolio/team-entrance-hero-desktop.webp",
   heroMobile: "/portfolio/team-entrance-hero-480.webp",
   villaFloor: "/portfolio/villa-floor-team.webp",
   kitchen: "/portfolio/kitchen-deep-clean.webp",

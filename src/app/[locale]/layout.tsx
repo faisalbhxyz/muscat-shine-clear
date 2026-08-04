@@ -116,28 +116,46 @@ export default async function LocaleLayout({
   return (
     <html lang={localeHtmlLang[locale]} dir={dir} className={fontClasses}>
       <head>
-        {/* First bytes: start LCP image before CSS/fonts compete */}
+        {/* Responsive LCP preload — desktop gets the sharp asset, mobile the tiny one */}
         <link
           rel="preload"
           as="image"
-          href={portfolio.heroLcp}
           type="image/webp"
+          imageSrcSet={`${portfolio.heroLcp} 412w, ${portfolio.heroDesktop} 900w`}
+          imageSizes="100vw"
+          href={portfolio.heroLcp}
           fetchPriority="high"
         />
         {/* Critical hero CSS so LCP image can paint before the main stylesheet */}
         <style
           dangerouslySetInnerHTML={{
-            __html:
-              ".site-header{position:fixed;inset-inline:0;top:0;z-index:50}.site-main{padding-top:calc(var(--header-h,4.25rem) + var(--safe-top,0px))}.hero-cinematic{position:relative;display:flex;align-items:flex-end;margin-top:calc(-1 * (var(--header-h,4.25rem) + var(--safe-top,0px)));min-height:100svh;padding:calc(var(--header-h,4.25rem) + var(--safe-top,0px)) 0 2.75rem;overflow:clip;background:#04035a}.hero-media{position:absolute;inset:0;z-index:0}.hero-media img,.hero-media picture{width:100%;height:100%;display:block}.hero-media img{object-fit:cover;object-position:72% center}.hero-content{position:relative;z-index:1;padding-block:2.5rem 0}.hero-cinematic .hero-brand{display:flex;flex-direction:column;margin:0 0 1rem;max-width:11ch;font-size:clamp(2.15rem,11vw,5.75rem);font-weight:700;letter-spacing:-.035em;line-height:.94;color:#fff}.hero-brand-accent{color:#00ddfd}.hero-cinematic .hero-lead{margin:0 0 1.35rem;max-width:34ch;color:rgba(255,255,255,.92)}.hero-cinematic .hero-ctas{display:flex;flex-direction:column;gap:.75rem}",
+            __html: [
+              ":root{--header-h:4.25rem;--sticky-h:3.6rem;--navy:#04035a;--accent-bright:#00ddfd;--brand-gradient:linear-gradient(90deg,#0b5fe7 0%,#0099f0 48%,#00ddfd 100%);--whatsapp:#075e54;--whatsapp-dark:#054c44}",
+              ".container{width:min(1160px,calc(100% - 1.5rem));margin-inline:auto}",
+              ".btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:3rem;padding:.7rem 1.25rem;border:0;border-radius:999px;color:#fff;font-weight:700;text-decoration:none;cursor:pointer}",
+              ".btn-primary{background:var(--brand-gradient);box-shadow:0 12px 28px rgba(11,95,231,.28)}",
+              ".btn-whatsapp{background:var(--whatsapp);box-shadow:0 12px 28px rgba(37,211,102,.32)}",
+              ".hero-cinematic{position:relative;display:flex;align-items:flex-end;min-height:calc(100svh - var(--header-h) - var(--sticky-h));padding:0;overflow:clip;background:var(--navy)}",
+              ".hero-media{position:absolute;inset:0;z-index:0}",
+              ".hero-media img,.hero-media picture{width:100%;height:100%;display:block}",
+              ".hero-media img{object-fit:cover;object-position:72% center}",
+              ".hero-content{position:relative;z-index:1;padding-block:2.5rem 2.75rem}",
+              ".hero-cinematic .hero-brand{display:flex;flex-direction:column;margin:0 0 1rem;max-width:11ch;font-size:clamp(2.15rem,11vw,5.75rem);font-weight:700;letter-spacing:-.035em;line-height:.94;color:#fff}",
+              ".hero-brand-accent{color:var(--accent-bright)}",
+              ".hero-cinematic .hero-lead{margin:0 0 1.35rem;max-width:34ch;color:rgba(255,255,255,.92)}",
+              ".hero-cinematic .hero-ctas{display:flex;flex-direction:column;gap:.75rem}",
+              ".hero-cinematic .hero-ctas .btn{width:100%;max-width:22rem}",
+              "@media (min-width:480px){.hero-cinematic .hero-ctas{flex-direction:row;flex-wrap:wrap;align-items:center}.hero-cinematic .hero-ctas .btn{width:auto;flex:1 1 auto;min-width:min(100%,10.5rem);max-width:none}}",
+              "@media (min-width:900px){.hero-cinematic{align-items:center;min-height:calc(100svh - var(--header-h))}.hero-content{padding-block:5rem 5.5rem}.hero-cinematic .hero-brand{max-width:9ch;font-size:clamp(2.85rem,9vw,5.75rem);line-height:.92}.hero-cinematic .hero-lead{margin-bottom:1.75rem}.hero-cinematic .hero-ctas .btn{flex:0 1 auto;min-width:0}}",
+            ].join(""),
           }}
         />
         <DeferredStyles />
       </head>
       <body className={`min-h-full antialiased${locale === "ar" ? " is-rtl" : ""}`}>
-        {/* Main before header so the LCP <img> is parsed before nav chrome */}
         <LocaleProvider locale={locale} dict={dict}>
-          <main className="site-main">{children}</main>
           <Header />
+          <main className="site-main">{children}</main>
           <Footer />
           <FloatingContact />
         </LocaleProvider>

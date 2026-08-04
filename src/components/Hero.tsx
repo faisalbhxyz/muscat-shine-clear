@@ -12,19 +12,22 @@ export function Hero({ dict, locale }: { dict: Dictionary; locale: Locale }) {
   return (
     <section className="hero hero-cinematic">
       <div className="hero-media">
-        {/* Mobile LCP: tiny WebP. Desktop: sharper full hero. */}
+        {/*
+          Responsive LCP:
+          - Mobile: tiny hero-lcp.webp
+          - Desktop: sharper hero-desktop.webp
+          No width/height attrs — absolute fill + object-fit; attrs caused CLS via wrong aspect-ratio.
+        */}
         <picture>
           <source
             media="(min-width: 900px)"
-            srcSet={portfolio.hero}
+            srcSet={portfolio.heroDesktop}
             type="image/webp"
           />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={portfolio.heroLcp}
             alt={dict.hero.imageAlt}
-            width={412}
-            height={733}
             fetchPriority="high"
             decoding="async"
           />

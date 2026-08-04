@@ -65,9 +65,8 @@
   position: relative;
   display: flex;
   align-items: flex-end;
-  margin-top: calc(-1 * (var(--header-h) + var(--safe-top)));
-  min-height: 100svh;
-  padding: calc(var(--header-h) + var(--safe-top)) 0 2.75rem;
+  min-height: calc(100svh - var(--header-h) - var(--sticky-h) - var(--safe-bottom));
+  padding: 0;
   overflow: clip;
   background: var(--navy);
 }
@@ -134,7 +133,7 @@ body.is-rtl .hero-media img {
 .hero-content {
   position: relative;
   z-index: 1;
-  padding-block: 2.5rem 0;
+  padding-block: 2.5rem 2.75rem;
 }
 
 .hero-cinematic .hero-brand {
@@ -202,7 +201,7 @@ body.is-rtl .hero-media img {
 @media (min-width: 900px) {
   .hero-cinematic {
     align-items: center;
-    min-height: 100svh;
+    min-height: calc(100svh - var(--header-h));
   }
 
   .hero-content {

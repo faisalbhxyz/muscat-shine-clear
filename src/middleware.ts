@@ -39,13 +39,13 @@ export function middleware(request: NextRequest) {
     (locale) => pathname.startsWith(`/${locale}/`) || pathname === `/${locale}`,
   );
 
+  const heroPreload =
+    "</portfolio/team-entrance-hero-lcp.webp>; rel=preload; as=image; fetchpriority=high; imagesrcset=\"/portfolio/team-entrance-hero-lcp.webp 412w, /portfolio/team-entrance-hero-desktop.webp 900w\"; imagesizes=\"100vw\"";
+
   if (pathnameHasLocale) {
     if (pathname === "/en" || pathname === "/ar") {
       const res = NextResponse.next();
-      res.headers.set(
-        "Link",
-        "</portfolio/team-entrance-hero-lcp.webp>; rel=preload; as=image; fetchpriority=high",
-      );
+      res.headers.set("Link", heroPreload);
       return res;
     }
     return;
@@ -59,10 +59,7 @@ export function middleware(request: NextRequest) {
   // Other bare paths still redirect into the locale URL.
   if (pathname === "/") {
     const res = NextResponse.rewrite(url);
-    res.headers.set(
-      "Link",
-      "</portfolio/team-entrance-hero-lcp.webp>; rel=preload; as=image; fetchpriority=high",
-    );
+    res.headers.set("Link", heroPreload);
     return res;
   }
 
